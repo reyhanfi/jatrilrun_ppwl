@@ -34,6 +34,8 @@ Route::middleware('guest')
 
         Route::get('/login', 'login')->name('login');
         Route::post('/authenticate', 'authenticate')->name('authenticate');
+        Route::post('/notifikasi/baca-semua', [DashboardController::class, 'bacaSemua'])
+            ->name('notifications.read-all');
     });
 
 Route::middleware('auth')->group(function () {
@@ -43,6 +45,8 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::controller(EventController::class)->group(function () {
+        Route::post('/notifikasi/baca-semua', [DashboardController::class, 'bacaSemua'])
+            ->name('notifications.read-all');
         Route::get('/event/search', 'search')->name('event.search');
         Route::get('/event', 'index')->name('event.index');
         Route::middleware('admin')->group(function () {
